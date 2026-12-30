@@ -1,6 +1,6 @@
 import type { SubjectDef, UEDef } from '../types';
 
-export const TOTAL_COEFFICIENTS = 16;
+export const TOTAL_COEFFICIENTS = 17;
 export const TOTAL_CREDITS = 29;
 export const TOTAL_SUBJECTS = 10;
 
@@ -35,7 +35,7 @@ export const UES: UEDef[] = [
       ar: 'الوحدة المنهجية',
       en: 'Methodological UE',
     },
-    coefficient: 5,
+    coefficient: 6,
     credits: 9,
   },
   {
@@ -155,7 +155,7 @@ export const SUBJECTS: SubjectDef[] = [
       ar: 'إعلام آلي 3',
       en: 'Info 3',
     },
-    coefficient: 1,
+    coefficient: 2,
     credits: 2,
     assessmentType: 'CC_ONLY',
   },

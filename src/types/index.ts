@@ -62,14 +62,14 @@ export interface SemesterResult {
   completedSubjectsCount: number;
   totalSubjectsCount: number; // 10
   completedCoeffs: number;
-  totalCoeffs: number; // 16
+  totalCoeffs: number; // 17
   completedCredits: number;
   totalCredits: number; // 29
   isFullyCompleted: boolean;
-  semesterAverage: number | null; // Final average when complete (Sum(grade * coeff) / 16)
+  semesterAverage: number | null; // Final average when complete (Sum(grade * coeff) / 17)
   partialAverage: number | null; // Sum(grade * coeff) / completedCoeffs (when incomplete)
   pointsAccumulated: number; // Sum(grade * coeff)
-  totalPossiblePoints: number; // 16 * 20 = 320
+  totalPossiblePoints: number; // 17 * 20 = 340
   creditsAcquired: number; // Calculated with Algerian LMD compensation rules
   isPassing: boolean; // semesterAverage >= 10 (or partialAverage >= 10)
   mention: LocalizedString | null;

@@ -26,14 +26,20 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
     expect(uniqueIds.size).toBe(10);
   });
 
-  // Audit Item 2: Total coefficients = 16
-  it('Audit 2: Total coefficients = 16', () => {
+  // Audit Item 2: Total coefficients = 17 (with Informatique 3 / Python at Coeff 2)
+  it('Audit 2: Total coefficients = 17 and Informatique 3 (Python) = coeff 2', () => {
     const sumCoefficients = SUBJECTS.reduce((acc, s) => acc + s.coefficient, 0);
-    expect(sumCoefficients).toBe(16);
-    expect(TOTAL_COEFFICIENTS).toBe(16);
+    expect(sumCoefficients).toBe(17);
+    expect(TOTAL_COEFFICIENTS).toBe(17);
+
+    const info3 = SUBJECTS.find((s) => s.id === 'info3')!;
+    expect(info3.coefficient).toBe(2);
+
+    const uem = UES.find((u) => u.id === 'uem')!;
+    expect(uem.coefficient).toBe(6);
 
     const ueCoeffSum = UES.reduce((acc, u) => acc + u.coefficient, 0);
-    expect(ueCoeffSum).toBe(16);
+    expect(ueCoeffSum).toBe(17);
   });
 
   // Audit Item 3: Total credits = 29
@@ -120,8 +126,8 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
     expect(calculateSubjectGrade(energies, null, 17.0).grade).toBe(17.0);
   });
 
-  // Audit Item 8: Semester average is calculated using coefficients, divided by 16
-  it('Audit 8: Semester average is calculated using coefficients, divided by 16', () => {
+  // Audit Item 8: Semester average is calculated using coefficients, divided by 17
+  it('Audit 8: Semester average is calculated using coefficients, divided by 17', () => {
     // Populate all 10 subjects with uniform 12.00
     const gradesUniform: GradeState = {};
     for (const sub of SUBJECTS) {
@@ -131,13 +137,13 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
     }
     const resUniform = calculateSemester(gradesUniform);
     expect(resUniform.isFullyCompleted).toBe(true);
-    expect(resUniform.pointsAccumulated).toBe(192); // 12 * 16 = 192
-    expect(resUniform.semesterAverage).toBe(12.0); // 192 / 16 = 12
+    expect(resUniform.pointsAccumulated).toBe(204); // 12 * 17 = 204
+    expect(resUniform.semesterAverage).toBe(12.0); // 204 / 17 = 12
 
     // Check with varied weights: Math3 (coeff 3) = 15, Ondes (coeff 2) = 10, all others = 10
-    // Weighted sum = 3*15 + 2*10 + 11*10 = 45 + 20 + 110 = 175
-    // 175 / 16 = 10.9375 -> rounded to 10.94
-    // (If divided by 29 credits it would be 175 / 29 = 6.03)
+    // Weighted sum = 3*15 + 2*10 + 12*10 = 45 + 20 + 120 = 185
+    // 185 / 17 = 10.88235... -> rounded to 10.88
+    // (If divided by 29 credits it would be 185 / 29 = 6.38)
     const gradesVar: GradeState = { ...gradesUniform };
     gradesVar['math3'] = { cc: 15, exam: 15 };
     gradesVar['ondes_vibrations'] = { cc: 10, exam: 10 };
@@ -147,9 +153,9 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
       else gradesVar[sub.id] = { exam: 10 };
     }
     const resVar = calculateSemester(gradesVar);
-    expect(resVar.pointsAccumulated).toBe(175);
-    expect(resVar.semesterAverage).toBe(10.94);
-    expect(resVar.semesterAverage).not.toBe(6.03);
+    expect(resVar.pointsAccumulated).toBe(185);
+    expect(resVar.semesterAverage).toBe(10.88);
+    expect(resVar.semesterAverage).not.toBe(6.38);
   });
 
   // Audit Item 9: Missing grades are never treated as zero
@@ -162,7 +168,7 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
     expect(res.isFullyCompleted).toBe(false);
     expect(res.completedSubjectsCount).toBe(1);
     expect(res.completedCoeffs).toBe(3);
-    // semesterAverage must be null (not completed), not (15*3 + 0)/16 = 2.81!
+    // semesterAverage must be null (not completed), not (15*3 + 0)/17 = 2.65!
     expect(res.semesterAverage).toBeNull();
     // partialAverage is 15.00
     expect(res.partialAverage).toBe(15.0);
@@ -198,7 +204,7 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
 
     const calcResult = calculateSemester(deserialized);
     expect(calcResult.completedSubjectsCount).toBe(3);
-    expect(calcResult.completedCoeffs).toBe(5); // 3 (math3) + 1 (info3) + 1 (etat_art) = 5
+    expect(calcResult.completedCoeffs).toBe(6); // 3 (math3) + 2 (info3) + 1 (etat_art) = 6
   });
 
   // Audit Item 11: Multilingual completeness (French, Arabic RTL, English)

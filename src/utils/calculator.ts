@@ -173,7 +173,7 @@ export function calculateSemester(grades: GradeState): SemesterResult {
   }
 
   const isFullyCompleted = completedSubjectsCount === TOTAL_SUBJECTS;
-  // IMPORTANT: The semester average is ALWAYS divided by 16 (the total coefficient sum)
+  // IMPORTANT: The semester average is ALWAYS divided by 17 (the total coefficient sum)
   const semesterAverage = isFullyCompleted
     ? roundGrade(totalWeightedSum / TOTAL_COEFFICIENTS)
     : null;
@@ -182,7 +182,7 @@ export function calculateSemester(grades: GradeState): SemesterResult {
     completedCoeffs > 0 ? roundGrade(totalWeightedSum / completedCoeffs) : null;
 
   const pointsAccumulated = roundGrade(totalWeightedSum);
-  const totalPossiblePoints = TOTAL_COEFFICIENTS * 20; // 320
+  const totalPossiblePoints = TOTAL_COEFFICIENTS * 20; // 340
 
   // Credits acquisition under Algerian LMD regulations:
   // 1. If overall semester average >= 10, all 29 credits acquired!

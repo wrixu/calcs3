@@ -17,7 +17,7 @@ Elle permet de calculer avec exactitude la moyenne semestrielle, de simuler des 
 
 Conformément au canevas officiel de l'Université de Blida 1 (l'anglais technique ayant été retiré du programme cette année) :
 - **10 Matières**
-- **16 Coefficients au total**
+- **17 Coefficients au total**
 - **29 Crédits au total**
 
 ### 1. UE Fondamentale 1 (UEF 1) — Coeff: 5 | Crédits: 10
@@ -28,9 +28,9 @@ Conformément au canevas officiel de l'Université de Blida 1 (l'anglais techniq
 * **Électronique fondamentale 1** : Coeff **2** | Crédits **4** | Évaluation : 40% Contrôle Continu (CC) + 60% Examen
 * **Électrotechnique fondamentale 1** : Coeff **2** | Crédits **4** | Évaluation : 40% Contrôle Continu (CC) + 60% Examen
 
-### 3. UE Méthodologique (UEM) — Coeff: 5 | Crédits: 9
+### 3. UE Méthodologique (UEM) — Coeff: 6 | Crédits: 9
 * **Probabilités et statistiques** : Coeff **2** | Crédits **4** | Évaluation : 40% Contrôle Continu (CC) + 60% Examen
-* **Informatique 3** : Coeff **1** | Crédits **2** | Évaluation : 100% Contrôle Continu (CC)
+* **Informatique 3** : Coeff **2** | Crédits **2** | Évaluation : 100% Contrôle Continu (CC)
 * **TP Électronique 1 et Électrotechnique 1** : Coeff **1** | Crédits **2** | Évaluation : 100% Contrôle Continu (CC)
 * **TP Ondes et vibrations** : Coeff **1** | Crédits **1** | Évaluation : 100% Contrôle Continu (CC)
 
@@ -47,8 +47,8 @@ Conformément au canevas officiel de l'Université de Blida 1 (l'anglais techniq
    - Pour Informatique 3 et les TP : $\text{Note Finale} = CC$
    - Pour l'État de l'art et Énergies : $\text{Note Finale} = \text{Exam}$
 2. **Moyenne Semestrielle** :
-   $$\text{Moyenne Semestrielle} = \frac{\sum (\text{Note Matière} \times \text{Coefficient})}{16}$$
-   *(La somme pondérée est divisée par le total des coefficients **16**, et **non** par les crédits 29).*
+   $$\text{Moyenne Semestrielle} = \frac{\sum (\text{Note Matière} \times \text{Coefficient})}{17}$$
+   *(La somme pondérée est divisée par le total des coefficients **17**, et **non** par les crédits 29).*
 3. **Gestion des champs vides** :
    - Un champ non renseigné n'est **jamais** considéré comme un zéro.
    - L'application distingue clairement les matières complétées des matières en attente et fournit une moyenne provisoire sur les coefficients validés.
@@ -190,12 +190,12 @@ npm run test
 ```
 
 Vérifications incluses :
-- Exactement 10 matières, 16 coefficients, 29 crédits.
+- Exactement 10 matières, 17 coefficients, 29 crédits.
 - Retrait confirmé de l'anglais technique.
 - Règle 40% CC + 60% Exam sur les 5 premières matières.
-- Règle 100% CC sur Informatique 3 et les 2 TPs.
+- Règle 100% CC sur Informatique 3 (Coeff 2) et les 2 TPs.
 - Règle 100% Exam sur État de l'art et Énergies.
-- Division stricte de la somme pondérée par 16 (et non 29).
+- Division stricte de la somme pondérée par 17 (et non 29).
 - Non-comptabilisation des champs vides comme des zéros.
 - Validité de la sérialisation LocalStorage.
 - Complétude des traductions (Français, Arabe RTL, Anglais).

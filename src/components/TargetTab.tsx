@@ -96,7 +96,7 @@ export const TargetTab: React.FC<TargetTabProps> = ({ grades, result, language }
             <span className="text-2xl font-extrabold text-white">
               {analysis.targetPoints.toFixed(1)}
             </span>
-            <span className="text-xs text-slate-500">{t.labels.outOf320}</span>
+            <span className="text-xs text-slate-500">{t.labels.outOf340}</span>
           </div>
           <p className="text-xs text-slate-400 mt-2">
             {t.targetCalc.pointsCurrent}:{' '}

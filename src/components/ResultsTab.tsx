@@ -81,8 +81,8 @@ export const ResultsTab: React.FC<ResultsTabProps> = ({
 🆔 Matricule: ${matricule || 'N/A'}
 
 📊 Moyenne Semestrielle: ${avgStr} / 20
-🏆 Crédits Acquis: ${result.creditsAcquired} / 29
-⚖️ Coefficients Validés: ${result.completedCoeffs} / 16
+🏆 Crédits Acquis: ${result.creditsAcquired} / ${result.totalCredits}
+⚖️ Coefficients Validés: ${result.completedCoeffs} / ${result.totalCoeffs}
 🎯 Décision: ${statusText}
 ${result.mention ? `🏅 Mention: ${result.mention[language]}\n` : ''}
 ${modulesList}
@@ -173,11 +173,11 @@ Calculé via L2 ATM — Université de Blida 1`;
     </div>
     <div class="kpi">
       <div style="font-size:11px; color:#64748b;">${t.labels.creditsAcquired}</div>
-      <div class="kpi-val">${result.creditsAcquired} / 29</div>
+      <div class="kpi-val">${result.creditsAcquired} / ${result.totalCredits}</div>
     </div>
     <div class="kpi">
       <div style="font-size:11px; color:#64748b;">${t.labels.totalCoeffs}</div>
-      <div class="kpi-val">${result.completedCoeffs} / 16</div>
+      <div class="kpi-val">${result.completedCoeffs} / ${result.totalCoeffs}</div>
     </div>
     <div class="kpi">
       <div style="font-size:11px; color:#64748b;">${t.labels.status}</div>
@@ -212,7 +212,7 @@ Calculé via L2 ATM — Université de Blida 1`;
     </span>
     ${result.mention ? ` • <strong>${t.resultsSummary.mention}:</strong> ${result.mention[language]}` : ''}
     <div style="font-size:11px; color:#64748b; margin-top:4px;">
-      Moyenne semestrielle calculée en divisant la somme pondérée par 16 (total des coefficients). Si moyenne &ge; 10.00/20, les 29 crédits sont acquis.
+      Moyenne semestrielle calculée en divisant la somme pondérée par ${result.totalCoeffs} (total des coefficients). Si moyenne &ge; 10.00/20, les ${result.totalCredits} crédits sont acquis.
     </div>
   </div>
 
@@ -509,7 +509,7 @@ Calculé via L2 ATM — Université de Blida 1`;
               {t.labels.creditsAcquired}
             </span>
             <span className="text-xl sm:text-2xl font-black text-white print:text-black">
-              {result.creditsAcquired} / 29
+              {result.creditsAcquired} / {result.totalCredits}
             </span>
           </div>
 
@@ -518,7 +518,7 @@ Calculé via L2 ATM — Université de Blida 1`;
               {t.labels.totalCoeffs}
             </span>
             <span className="text-xl sm:text-2xl font-black text-white print:text-black">
-              {result.completedCoeffs} / 16
+              {result.completedCoeffs} / {result.totalCoeffs}
             </span>
           </div>
 
@@ -702,7 +702,7 @@ Calculé via L2 ATM — Université de Blida 1`;
           </div>
 
           <p className="text-slate-400 print:text-slate-600 text-xs">
-            Règle LMD : La moyenne générale est calculée en divisant la somme pondérée des notes par 16 (total des coefficients). Si la moyenne semestrielle est &ge; 10.00/20, les 29 crédits sont intégralement acquis par compensation.
+            Règle LMD : La moyenne générale est calculée en divisant la somme pondérée des notes par {result.totalCoeffs} (total des coefficients). Si la moyenne semestrielle est &ge; 10.00/20, les {result.totalCredits} crédits sont intégralement acquis par compensation.
           </p>
         </div>
 

@@ -34,9 +34,9 @@ export interface TranslationSchema {
     completedSubjects: string;
     pointsAccumulated: string;
     outOf20: string;
-    outOf320: string;
+    outOf340: string;
     outOf29: string;
-    outOf16: string;
+    outOf17: string;
     reset: string;
     loadSample: string;
     print: string;
@@ -149,9 +149,9 @@ export const translations: Record<Language, TranslationSchema> = {
       completedSubjects: 'Matières Complétées',
       pointsAccumulated: 'Points Accumulés',
       outOf20: '/ 20',
-      outOf320: '/ 320',
+      outOf340: '/ 340',
       outOf29: '/ 29',
-      outOf16: '/ 16',
+      outOf17: '/ 17',
       reset: 'Réinitialiser',
       loadSample: 'Exemple Réussi',
       print: 'Imprimer / PDF',
@@ -179,7 +179,7 @@ export const translations: Record<Language, TranslationSchema> = {
       description:
         'Calculez exactement les notes d’examen nécessaires pour obtenir la moyenne souhaitée au semestre.',
       targetLabel: 'Moyenne semestrielle visée',
-      pointsTarget: 'Points totaux requis (sur 320)',
+      pointsTarget: 'Points totaux requis (sur 340)',
       pointsCurrent: 'Points actuellement acquis',
       pointsRemaining: 'Points restants à acquérir',
       uniformAverageNeeded: 'Note moyenne requise sur les épreuves restantes',
@@ -270,9 +270,9 @@ export const translations: Record<Language, TranslationSchema> = {
       completedSubjects: 'المواد المكتملة',
       pointsAccumulated: 'النقاط المحصلة',
       outOf20: '/ 20',
-      outOf320: '/ 320',
+      outOf340: '/ 340',
       outOf29: '/ 29',
-      outOf16: '/ 16',
+      outOf17: '/ 17',
       reset: 'إعادة ضبط',
       loadSample: 'تحميل مثال ناجح',
       print: 'طباعة / تصدير PDF',
@@ -300,7 +300,7 @@ export const translations: Record<Language, TranslationSchema> = {
       description:
         'احسب بدقة علامات الامتحانات الضرورية لتحقيق المعدل السداسي المطلوب.',
       targetLabel: 'المعدل السداسي المستهدف',
-      pointsTarget: 'مجموع النقاط المطلوبة (من 320)',
+      pointsTarget: 'مجموع النقاط المطلوبة (من 340)',
       pointsCurrent: 'النقاط المحصلة حالياً',
       pointsRemaining: 'النقاط المتبقية للوصول للهدف',
       uniformAverageNeeded: 'المعدل المطلوب في المواد والامتحانات المتبقية',
@@ -391,9 +391,9 @@ export const translations: Record<Language, TranslationSchema> = {
       completedSubjects: 'Completed Subjects',
       pointsAccumulated: 'Accumulated Points',
       outOf20: '/ 20',
-      outOf320: '/ 320',
+      outOf340: '/ 340',
       outOf29: '/ 29',
-      outOf16: '/ 16',
+      outOf17: '/ 17',
       reset: 'Reset All',
       loadSample: 'Load Sample',
       print: 'Print / Export PDF',
@@ -421,7 +421,7 @@ export const translations: Record<Language, TranslationSchema> = {
       description:
         'Calculate the exact exam grades required to achieve your desired semester average.',
       targetLabel: 'Target Semester Average',
-      pointsTarget: 'Total Points Needed (out of 320)',
+      pointsTarget: 'Total Points Needed (out of 340)',
       pointsCurrent: 'Points Currently Acquired',
       pointsRemaining: 'Remaining Points Needed',
       uniformAverageNeeded: 'Average grade needed on remaining subjects',

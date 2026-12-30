@@ -105,7 +105,7 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({ result, language }) 
           <p className="mt-2 text-xs text-slate-400 truncate">
             {result.semesterAverage !== null && result.semesterAverage >= 10
               ? `${t.labels.passed} (${t.labels.compensation})`
-              : `${result.completedCredits} / 29 ${t.labels.credits.toLowerCase()}`}
+              : `${result.completedCredits} / ${result.totalCredits} ${t.labels.credits.toLowerCase()}`}
           </p>
         </div>
 
@@ -116,7 +116,7 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({ result, language }) 
               {t.labels.pointsAccumulated}
             </span>
             <span className="text-xs font-semibold text-slate-500">
-              {result.completedCoeffs} / 16 {t.labels.coefficient}
+              {result.completedCoeffs} / {result.totalCoeffs} {t.labels.coefficient}
             </span>
           </div>
 
@@ -124,13 +124,13 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({ result, language }) 
             <span className="text-2xl sm:text-3xl font-extrabold text-white">
               {result.pointsAccumulated.toFixed(1)}
             </span>
-            <span className="text-xs text-slate-500 font-semibold">{t.labels.outOf320}</span>
+            <span className="text-xs text-slate-500 font-semibold">{t.labels.outOf340}</span>
           </div>
 
           <div className="mt-2.5 w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
             <div
               className="bg-gradient-to-r from-cyan-500 to-teal-400 h-1.5 rounded-full transition-all duration-500"
-              style={{ width: `${Math.min(100, (result.pointsAccumulated / 160) * 100)}%` }}
+              style={{ width: `${Math.min(100, (result.pointsAccumulated / (result.totalCoeffs * 10)) * 100)}%` }}
             />
           </div>
         </div>
@@ -148,7 +148,7 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({ result, language }) 
             <span className="text-2xl sm:text-3xl font-extrabold text-white">
               {result.completedSubjectsCount}
             </span>
-            <span className="text-xs text-slate-500 font-semibold">/ 10</span>
+            <span className="text-xs text-slate-500 font-semibold">/ {result.totalSubjectsCount}</span>
           </div>
 
           <div className="mt-2.5 w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
