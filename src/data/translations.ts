@@ -35,7 +35,7 @@ export interface TranslationSchema {
     pointsAccumulated: string;
     outOf20: string;
     outOf340: string;
-    outOf29: string;
+    outOf30: string;
     outOf17: string;
     reset: string;
     loadSample: string;
@@ -150,7 +150,7 @@ export const translations: Record<Language, TranslationSchema> = {
       pointsAccumulated: 'Points Accumulés',
       outOf20: '/ 20',
       outOf340: '/ 340',
-      outOf29: '/ 29',
+      outOf30: '/ 30',
       outOf17: '/ 17',
       reset: 'Réinitialiser',
       loadSample: 'Exemple Réussi',
@@ -271,7 +271,7 @@ export const translations: Record<Language, TranslationSchema> = {
       pointsAccumulated: 'النقاط المحصلة',
       outOf20: '/ 20',
       outOf340: '/ 340',
-      outOf29: '/ 29',
+      outOf30: '/ 30',
       outOf17: '/ 17',
       reset: 'إعادة ضبط',
       loadSample: 'تحميل مثال ناجح',
@@ -392,7 +392,7 @@ export const translations: Record<Language, TranslationSchema> = {
       pointsAccumulated: 'Accumulated Points',
       outOf20: '/ 20',
       outOf340: '/ 340',
-      outOf29: '/ 29',
+      outOf30: '/ 30',
       outOf17: '/ 17',
       reset: 'Reset All',
       loadSample: 'Load Sample',

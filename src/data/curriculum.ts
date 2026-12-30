@@ -1,13 +1,13 @@
 import type { SubjectDef, UEDef } from '../types';
 
 export const TOTAL_COEFFICIENTS = 17;
-export const TOTAL_CREDITS = 29;
+export const TOTAL_CREDITS = 30;
 export const TOTAL_SUBJECTS = 10;
 
 export const UES: UEDef[] = [
   {
     id: 'uef1',
-    code: 'UEF 1',
+    code: 'UEF 2.1.1',
     name: {
       fr: 'UE Fondamentale 1',
       ar: 'الوحدة الأساسية 1',
@@ -18,7 +18,7 @@ export const UES: UEDef[] = [
   },
   {
     id: 'uef2',
-    code: 'UEF 2',
+    code: 'UEF 2.1.2',
     name: {
       fr: 'UE Fondamentale 2',
       ar: 'الوحدة الأساسية 2',
@@ -29,18 +29,18 @@ export const UES: UEDef[] = [
   },
   {
     id: 'uem',
-    code: 'UEM',
+    code: 'UEM 2.1',
     name: {
       fr: 'UE Méthodologique',
       ar: 'الوحدة المنهجية',
       en: 'Methodological UE',
     },
     coefficient: 6,
-    credits: 9,
+    credits: 10,
   },
   {
     id: 'ued',
-    code: 'UED',
+    code: 'UED 2.1',
     name: {
       fr: 'UE Découverte',
       ar: 'الوحدة الاستكشافية',
@@ -57,14 +57,14 @@ export const SUBJECTS: SubjectDef[] = [
     id: 'math3',
     ueId: 'uef1',
     name: {
-      fr: 'Mathématiques 3',
-      ar: 'الرياضيات 3',
-      en: 'Mathematics 3',
+      fr: 'Analyse 3',
+      ar: 'التحليل 3',
+      en: 'Analysis 3',
     },
     shortName: {
-      fr: 'Math 3',
-      ar: 'رياضيات 3',
-      en: 'Math 3',
+      fr: 'Analyse 3',
+      ar: 'تحليل 3',
+      en: 'Analysis 3',
     },
     coefficient: 3,
     credits: 6,
@@ -146,26 +146,26 @@ export const SUBJECTS: SubjectDef[] = [
     id: 'info3',
     ueId: 'uem',
     name: {
-      fr: 'Informatique 3',
-      ar: 'الإعلام الآلي 3',
-      en: 'Computer Science 3',
+      fr: 'Programmation Python',
+      ar: 'برمجة بايثون',
+      en: 'Python Programming',
     },
     shortName: {
-      fr: 'Info 3',
-      ar: 'إعلام آلي 3',
-      en: 'Info 3',
+      fr: 'Python',
+      ar: 'بايثون',
+      en: 'Python',
     },
     coefficient: 2,
     credits: 2,
-    assessmentType: 'CC_ONLY',
+    assessmentType: 'CC_AND_EXAM',
   },
   {
     id: 'tp_elec_electrotech',
     ueId: 'uem',
     name: {
-      fr: 'TP Électronique 1 et Électrotechnique 1',
-      ar: 'أعمال تطبيقية إلكترونيك 1 وكهروتقني 1',
-      en: 'Lab: Electronics 1 & Electrotechnics 1',
+      fr: "TP d'Électronique et d'électrotechnique",
+      ar: 'أعمال تطبيقية إلكترونيك وكهروتقني',
+      en: 'Lab: Electronics & Electrotechnics',
     },
     shortName: {
       fr: 'TP Élec & Électrotech',
@@ -190,28 +190,11 @@ export const SUBJECTS: SubjectDef[] = [
       en: 'TP Waves & Vib',
     },
     coefficient: 1,
-    credits: 1,
+    credits: 2,
     assessmentType: 'CC_ONLY',
   },
 
   // UE Découverte
-  {
-    id: 'etat_art',
-    ueId: 'ued',
-    name: {
-      fr: "État de l'art du Génie électrique",
-      ar: 'أحدث تطورات الهندسة الكهربائية',
-      en: 'State of the Art in Electrical Engineering',
-    },
-    shortName: {
-      fr: 'État de l’art GE',
-      ar: 'حالة الفن هـ.ك',
-      en: 'State of Art EE',
-    },
-    coefficient: 1,
-    credits: 1,
-    assessmentType: 'EXAM_ONLY',
-  },
   {
     id: 'energies_env',
     ueId: 'ued',
@@ -224,6 +207,23 @@ export const SUBJECTS: SubjectDef[] = [
       fr: 'Énergies & Env',
       ar: 'طاقات وبيئة',
       en: 'Energies & Env',
+    },
+    coefficient: 1,
+    credits: 1,
+    assessmentType: 'EXAM_ONLY',
+  },
+  {
+    id: 'etat_art',
+    ueId: 'ued',
+    name: {
+      fr: "État de l'art du génie électrique",
+      ar: 'أحدث تطورات الهندسة الكهربائية',
+      en: 'State of the Art in Electrical Engineering',
+    },
+    shortName: {
+      fr: 'État de l’art GE',
+      ar: 'حالة الفن هـ.ك',
+      en: 'State of Art EE',
     },
     coefficient: 1,
     credits: 1,

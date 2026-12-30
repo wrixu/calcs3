@@ -64,7 +64,7 @@ export interface SemesterResult {
   completedCoeffs: number;
   totalCoeffs: number; // 17
   completedCredits: number;
-  totalCredits: number; // 29
+  totalCredits: number; // 30
   isFullyCompleted: boolean;
   semesterAverage: number | null; // Final average when complete (Sum(grade * coeff) / 17)
   partialAverage: number | null; // Sum(grade * coeff) / completedCoeffs (when incomplete)

@@ -204,7 +204,7 @@ export const SimulatorTab: React.FC<SimulatorTabProps> = ({
                 <span className="text-2xl font-extrabold text-white">
                   {simResult.creditsAcquired}
                 </span>
-                <span className="text-xs text-slate-500 font-semibold">/ 29</span>
+                <span className="text-xs text-slate-500 font-semibold">/ {simResult.totalCredits}</span>
               </div>
             </div>
             <span className="text-xs text-teal-400 font-semibold">

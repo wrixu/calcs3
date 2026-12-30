@@ -99,7 +99,7 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({ result, language }) 
             <span className="text-2xl sm:text-3xl font-extrabold text-white">
               {result.creditsAcquired}
             </span>
-            <span className="text-xs text-slate-500 font-semibold">{t.labels.outOf29}</span>
+            <span className="text-xs text-slate-500 font-semibold">{t.labels.outOf30}</span>
           </div>
 
           <p className="mt-2 text-xs text-slate-400 truncate">

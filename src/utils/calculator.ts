@@ -185,7 +185,7 @@ export function calculateSemester(grades: GradeState): SemesterResult {
   const totalPossiblePoints = TOTAL_COEFFICIENTS * 20; // 340
 
   // Credits acquisition under Algerian LMD regulations:
-  // 1. If overall semester average >= 10, all 29 credits acquired!
+  // 1. If overall semester average >= 10, all 30 credits acquired!
   // 2. If not, each UE with average >= 10 grants all its credits.
   // 3. For UEs with average < 10, individual subjects with grade >= 10 grant their credits.
   let creditsAcquired = 0;

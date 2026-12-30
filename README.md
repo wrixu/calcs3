@@ -18,42 +18,42 @@ Elle permet de calculer avec exactitude la moyenne semestrielle, de simuler des 
 Conformément au canevas officiel de l'Université de Blida 1 (l'anglais technique ayant été retiré du programme cette année) :
 - **10 Matières**
 - **17 Coefficients au total**
-- **29 Crédits au total**
+- **30 Crédits au total**
 
-### 1. UE Fondamentale 1 (UEF 1) — Coeff: 5 | Crédits: 10
-* **Mathématiques 3** : Coeff **3** | Crédits **6** | Évaluation : 40% Contrôle Continu (CC) + 60% Examen
+### 1. UE Fondamentale 1 (UEF 2.1.1) — Coeff: 5 | Crédits: 10
+* **Analyse 3** : Coeff **3** | Crédits **6** | Évaluation : 40% Contrôle Continu (CC) + 60% Examen
 * **Ondes et vibrations** : Coeff **2** | Crédits **4** | Évaluation : 40% Contrôle Continu (CC) + 60% Examen
 
-### 2. UE Fondamentale 2 (UEF 2) — Coeff: 4 | Crédits: 8
+### 2. UE Fondamentale 2 (UEF 2.1.2) — Coeff: 4 | Crédits: 8
 * **Électronique fondamentale 1** : Coeff **2** | Crédits **4** | Évaluation : 40% Contrôle Continu (CC) + 60% Examen
 * **Électrotechnique fondamentale 1** : Coeff **2** | Crédits **4** | Évaluation : 40% Contrôle Continu (CC) + 60% Examen
 
-### 3. UE Méthodologique (UEM) — Coeff: 6 | Crédits: 9
+### 3. UE Méthodologique (UEM 2.1) — Coeff: 6 | Crédits: 10
 * **Probabilités et statistiques** : Coeff **2** | Crédits **4** | Évaluation : 40% Contrôle Continu (CC) + 60% Examen
-* **Informatique 3** : Coeff **2** | Crédits **2** | Évaluation : 100% Contrôle Continu (CC)
-* **TP Électronique 1 et Électrotechnique 1** : Coeff **1** | Crédits **2** | Évaluation : 100% Contrôle Continu (CC)
-* **TP Ondes et vibrations** : Coeff **1** | Crédits **1** | Évaluation : 100% Contrôle Continu (CC)
+* **Programmation Python** : Coeff **2** | Crédits **2** | Évaluation : 40% Contrôle Continu (CC) + 60% Examen
+* **TP d'Électronique et d'électrotechnique** : Coeff **1** | Crédits **2** | Évaluation : 100% Contrôle Continu (CC)
+* **TP Ondes et vibrations** : Coeff **1** | Crédits **2** | Évaluation : 100% Contrôle Continu (CC)
 
-### 4. UE Découverte (UED) — Coeff: 2 | Crédits: 2
-* **État de l'art du Génie électrique** : Coeff **1** | Crédits **1** | Évaluation : 100% Examen
+### 4. UE Découverte (UED 2.1) — Coeff: 2 | Crédits: 2
 * **Énergies et environnement** : Coeff **1** | Crédits **1** | Évaluation : 100% Examen
+* **État de l'art du génie électrique** : Coeff **1** | Crédits **1** | Évaluation : 100% Examen
 
 ---
 
 ## 🧮 Règles de Calcul Strictes
 
 1. **Formules d'évaluation par matière** :
-   - Pour les 5 premières matières : $\text{Note Finale} = (CC \times 0.40) + (\text{Exam} \times 0.60)$
-   - Pour Informatique 3 et les TP : $\text{Note Finale} = CC$
-   - Pour l'État de l'art et Énergies : $\text{Note Finale} = \text{Exam}$
+   - Pour les 6 matières avec cours/examen (Analyse 3, Ondes, Électronique, Électrotechnique, Probabilités, Programmation Python) : $\text{Note Finale} = (CC \times 0.40) + (\text{Exam} \times 0.60)$
+   - Pour les 2 TPs : $\text{Note Finale} = CC$
+   - Pour Énergies et État de l'art : $\text{Note Finale} = \text{Exam}$
 2. **Moyenne Semestrielle** :
    $$\text{Moyenne Semestrielle} = \frac{\sum (\text{Note Matière} \times \text{Coefficient})}{17}$$
-   *(La somme pondérée est divisée par le total des coefficients **17**, et **non** par les crédits 29).*
+   *(La somme pondérée est divisée par le total des coefficients **17**, et **non** par les crédits 30).*
 3. **Gestion des champs vides** :
    - Un champ non renseigné n'est **jamais** considéré comme un zéro.
    - L'application distingue clairement les matières complétées des matières en attente et fournit une moyenne provisoire sur les coefficients validés.
 4. **Acquisition des Crédits (Compensation LMD)** :
-   - Si la moyenne générale $\ge 10.00/20$, l'étudiant valide la totalité des **29 crédits** par compensation semestrielle.
+   - Si la moyenne générale $\ge 10.00/20$, l'étudiant valide la totalité des **30 crédits** par compensation semestrielle.
    - En cas d'ajournement ($< 10$), chaque UE ayant une moyenne $\ge 10.00$ valide tous ses crédits (compensation intra-UE). Dans les UEs non acquises, seules les matières ayant $\ge 10.00$ attribuent leurs crédits.
 
 ---
@@ -190,12 +190,12 @@ npm run test
 ```
 
 Vérifications incluses :
-- Exactement 10 matières, 17 coefficients, 29 crédits.
+- Exactement 10 matières, 17 coefficients, 30 crédits.
 - Retrait confirmé de l'anglais technique.
-- Règle 40% CC + 60% Exam sur les 5 premières matières.
-- Règle 100% CC sur Informatique 3 (Coeff 2) et les 2 TPs.
-- Règle 100% Exam sur État de l'art et Énergies.
-- Division stricte de la somme pondérée par 17 (et non 29).
+- Règle 40% CC + 60% Exam sur les 6 matières fondamentales/méthodologiques (dont Programmation Python).
+- Règle 100% CC sur les 2 TPs.
+- Règle 100% Exam sur Énergies et environnement et État de l'art.
+- Division stricte de la somme pondérée par 17 (et non 30).
 - Non-comptabilisation des champs vides comme des zéros.
 - Validité de la sérialisation LocalStorage.
 - Complétude des traductions (Français, Arabe RTL, Anglais).

@@ -26,8 +26,8 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
     expect(uniqueIds.size).toBe(10);
   });
 
-  // Audit Item 2: Total coefficients = 17 (with Informatique 3 / Python at Coeff 2)
-  it('Audit 2: Total coefficients = 17 and Informatique 3 (Python) = coeff 2', () => {
+  // Audit Item 2: Total coefficients = 17 (with Programmation Python at Coeff 2)
+  it('Audit 2: Total coefficients = 17 and Programmation Python (info3) = coeff 2', () => {
     const sumCoefficients = SUBJECTS.reduce((acc, s) => acc + s.coefficient, 0);
     expect(sumCoefficients).toBe(17);
     expect(TOTAL_COEFFICIENTS).toBe(17);
@@ -42,14 +42,22 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
     expect(ueCoeffSum).toBe(17);
   });
 
-  // Audit Item 3: Total credits = 29
-  it('Audit 3: Total credits = 29', () => {
+  // Audit Item 3: Total credits = 30 (official Semestre 3 canvas)
+  it('Audit 3: Total credits = 30 across UEs and subjects', () => {
     const sumCredits = SUBJECTS.reduce((acc, s) => acc + s.credits, 0);
-    expect(sumCredits).toBe(29);
-    expect(TOTAL_CREDITS).toBe(29);
+    expect(sumCredits).toBe(30);
+    expect(TOTAL_CREDITS).toBe(30);
+
+    const info3 = SUBJECTS.find((s) => s.id === 'info3')!;
+    const tpOndes = SUBJECTS.find((s) => s.id === 'tp_ondes')!;
+    expect(info3.credits).toBe(2);
+    expect(tpOndes.credits).toBe(2);
+
+    const uem = UES.find((u) => u.id === 'uem')!;
+    expect(uem.credits).toBe(10);
 
     const ueCreditsSum = UES.reduce((acc, u) => acc + u.credits, 0);
-    expect(ueCreditsSum).toBe(29);
+    expect(ueCreditsSum).toBe(30);
   });
 
   // Audit Item 4: English Technical is not included
@@ -64,21 +72,22 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
     expect(englishSubject).toBeUndefined();
   });
 
-  // Audit Item 5: First five subjects use 40% CC + 60% Exam
-  it('Audit 5: First five subjects use 40% CC + 60% Exam', () => {
-    const firstFive = SUBJECTS.slice(0, 5);
-    expect(firstFive.length).toBe(5);
+  // Audit Item 5: First six subjects (including Programmation Python) use 40% CC + 60% Exam
+  it('Audit 5: First six subjects (including Programmation Python) use 40% CC + 60% Exam', () => {
+    const firstSix = SUBJECTS.slice(0, 6);
+    expect(firstSix.length).toBe(6);
 
-    const expectedFirstFiveIds = [
+    const expectedFirstSixIds = [
       'math3',
       'ondes_vibrations',
       'elec_fond1',
       'electrotech_fond1',
       'proba_stat',
+      'info3',
     ];
-    expect(firstFive.map((s) => s.id)).toEqual(expectedFirstFiveIds);
+    expect(firstSix.map((s) => s.id)).toEqual(expectedFirstSixIds);
 
-    for (const sub of firstFive) {
+    for (const sub of firstSix) {
       expect(sub.assessmentType).toBe('CC_AND_EXAM');
 
       // Test formula: (CC * 0.40) + (Exam * 0.60)
@@ -90,22 +99,18 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
     }
   });
 
-  // Audit Item 6: Informatique 3 and both TP subjects use 100% CC
-  it('Audit 6: Informatique 3 and both TP subjects use 100% CC', () => {
-    const info3 = SUBJECTS.find((s) => s.id === 'info3')!;
+  // Audit Item 6: Both TP subjects use 100% CC
+  it('Audit 6: Both TP subjects use 100% CC', () => {
     const tpElec = SUBJECTS.find((s) => s.id === 'tp_elec_electrotech')!;
     const tpOndes = SUBJECTS.find((s) => s.id === 'tp_ondes')!;
 
-    expect(info3).toBeDefined();
     expect(tpElec).toBeDefined();
     expect(tpOndes).toBeDefined();
 
-    expect(info3.assessmentType).toBe('CC_ONLY');
     expect(tpElec.assessmentType).toBe('CC_ONLY');
     expect(tpOndes.assessmentType).toBe('CC_ONLY');
 
     // Test 100% CC grade equality
-    expect(calculateSubjectGrade(info3, 16.5, null).grade).toBe(16.5);
     expect(calculateSubjectGrade(tpElec, 14.25, null).grade).toBe(14.25);
     expect(calculateSubjectGrade(tpOndes, 15.0, null).grade).toBe(15.0);
   });
@@ -143,7 +148,7 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
     // Check with varied weights: Math3 (coeff 3) = 15, Ondes (coeff 2) = 10, all others = 10
     // Weighted sum = 3*15 + 2*10 + 12*10 = 45 + 20 + 120 = 185
     // 185 / 17 = 10.88235... -> rounded to 10.88
-    // (If divided by 29 credits it would be 185 / 29 = 6.38)
+    // (If divided by 30 credits it would be 185 / 30 = 6.17)
     const gradesVar: GradeState = { ...gradesUniform };
     gradesVar['math3'] = { cc: 15, exam: 15 };
     gradesVar['ondes_vibrations'] = { cc: 10, exam: 10 };
@@ -155,7 +160,7 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
     const resVar = calculateSemester(gradesVar);
     expect(resVar.pointsAccumulated).toBe(185);
     expect(resVar.semesterAverage).toBe(10.88);
-    expect(resVar.semesterAverage).not.toBe(6.38);
+    expect(resVar.semesterAverage).not.toBe(6.17);
   });
 
   // Audit Item 9: Missing grades are never treated as zero
@@ -191,7 +196,7 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
   it('Audit 10: LocalStorage serialization and structure integrity', () => {
     const testState: GradeState = {
       math3: { cc: 13.5, exam: 11.5 },
-      info3: { cc: 16 },
+      info3: { cc: 16, exam: 14 },
       etat_art: { exam: 14 },
     };
     const serialized = JSON.stringify(testState);
@@ -200,6 +205,7 @@ describe('L2 ATM - S3 Grade Calculator Comprehensive Audit', () => {
     expect(deserialized.math3?.cc).toBe(13.5);
     expect(deserialized.math3?.exam).toBe(11.5);
     expect(deserialized.info3?.cc).toBe(16);
+    expect(deserialized.info3?.exam).toBe(14);
     expect(deserialized.etat_art?.exam).toBe(14);
 
     const calcResult = calculateSemester(deserialized);
